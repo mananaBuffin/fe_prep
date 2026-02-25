@@ -99,7 +99,7 @@ export function IndexPage() {
                       className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
                     >
                       <ExternalLink className="h-3 w-3" />
-                      Source
+                      {quiz.meta.sourceUrl}
                     </a>
                   </CardFooter>
                 </Card>
@@ -147,7 +147,7 @@ export function IndexPage() {
                       className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
                     >
                       <ExternalLink className="h-3 w-3" />
-                      Source
+                      {set.meta.sourceUrl}
                     </a>
                   </CardFooter>
                 </Card>
