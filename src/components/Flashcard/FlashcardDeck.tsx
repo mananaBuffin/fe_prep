@@ -144,9 +144,12 @@ export function FlashcardDeck({ set }: FlashcardDeckProps) {
       />
 
       {/* Navigation */}
-      <div className="flex justify-between">
+      <div className="flex justify-between items-center">
         <Button variant="ghost" size="sm" onClick={goPrev} disabled={currentIndex === 0} className="gap-1">
           <ChevronLeft className="h-4 w-4" /> Previous
+        </Button>
+        <Button variant="outline" size="sm" onClick={handleRestartAll}>
+          Reset
         </Button>
         <Button variant="ghost" size="sm" onClick={goNext} className="gap-1">
           {currentIndex < cards.length - 1 ? (

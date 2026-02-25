@@ -4,7 +4,6 @@ import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { QuizQuestion } from './QuizQuestion'
 import { QuizResults } from './QuizResults'
-import { shuffle } from '@/lib/utils'
 import type { Quiz as QuizType, QuizQuestion as QuizQuestionType } from '@/schemas/quiz.schema'
 import { ExternalLink } from 'lucide-react'
 
@@ -22,7 +21,7 @@ function isCorrect(question: QuizQuestionType, selected: string[]): boolean {
 }
 
 export function Quiz({ quiz }: QuizProps) {
-  const [questions, setQuestions] = useState(quiz.questions)
+  const questions = quiz.questions
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
   const [submitted, setSubmitted] = useState(false)
@@ -30,7 +29,7 @@ export function Quiz({ quiz }: QuizProps) {
 
   const currentQuestion = questions[currentIndex]
   const currentSelected = answers[currentQuestion.id] ?? []
-  const progress = ((currentIndex + 1) / questions.length) * 100
+  const progress = (currentIndex / questions.length) * 100
 
   const handleToggle = useCallback(
     (optionId: string) => {
@@ -62,7 +61,6 @@ export function Quiz({ quiz }: QuizProps) {
   }
 
   const handleRetry = () => {
-    setQuestions(shuffle(quiz.questions))
     setCurrentIndex(0)
     setAnswers({})
     setSubmitted(false)
@@ -119,6 +117,12 @@ export function Quiz({ quiz }: QuizProps) {
             </Button>
           )}
         </div>
+      </div>
+
+      <div className="flex justify-start">
+        <Button variant="ghost" size="sm" onClick={handleRetry}>
+          Reset quiz
+        </Button>
       </div>
     </div>
   )
