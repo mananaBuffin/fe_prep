@@ -143,11 +143,15 @@ export const quizzes: Quiz[] = [
 Append at the marked comment lines:
 
 ```tsx
-// Add import near the top:
-import { <PascalCaseSlug>QuizPage } from './pages/quizzes/<slug>'
+// Add lazy import near the top (quiz example):
+const <PascalCaseSlug>QuizPage = lazy(() => import('./pages/quizzes/<slug>').then(m => ({ default: m.<PascalCaseSlug>QuizPage })))
+
+// Add lazy import near the top (flashcard example):
+const <PascalCaseSlug>FlashcardsPage = lazy(() => import('./pages/flashcards/<slug>').then(m => ({ default: m.<PascalCaseSlug>FlashcardsPage })))
 
 // Add route inside the children array:
 { path: 'quizzes/<slug>', element: <<PascalCaseSlug>QuizPage /> },
+{ path: 'flashcards/<slug>', element: <<PascalCaseSlug>FlashcardsPage /> },
 ```
 
 ---

@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet, Link } from 'react-router-dom'
 import { BookOpen } from 'lucide-react'
 
@@ -16,7 +17,9 @@ export function App() {
         </div>
       </header>
       <main className="container mx-auto px-4 py-8">
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )

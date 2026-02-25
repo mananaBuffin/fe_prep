@@ -1,9 +1,11 @@
+import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { App } from './App'
-import { IndexPage } from './pages/Index'
-import { ReactHooks101QuizPage } from './pages/quizzes/react-hooks-101'
-import { CssFlexboxFlashcardsPage } from './pages/flashcards/css-flexbox'
-import { ObserverPatternFlashcardsPage } from './pages/flashcards/observer-pattern'
+
+const IndexPage = lazy(() => import('./pages/Index').then(m => ({ default: m.IndexPage })))
+const ReactHooks101QuizPage = lazy(() => import('./pages/quizzes/react-hooks-101').then(m => ({ default: m.ReactHooks101QuizPage })))
+const CssFlexboxFlashcardsPage = lazy(() => import('./pages/flashcards/css-flexbox').then(m => ({ default: m.CssFlexboxFlashcardsPage })))
+const ObserverPatternFlashcardsPage = lazy(() => import('./pages/flashcards/observer-pattern').then(m => ({ default: m.ObserverPatternFlashcardsPage })))
 
 // ─── AGENT: append new imports above this line ───────────────────────────────
 
